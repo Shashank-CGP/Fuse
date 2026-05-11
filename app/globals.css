@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+/* CGP brand palette + status tokens */
+@theme {
+  --color-crown-blue: #003a70;
+  --color-crown-blue-700: #002e58;
+  --color-crown-blue-50: #e6edf3;
+  --color-crown-red: #d50032;
+  --color-crown-red-700: #a90028;
+  --color-crown-red-50: #fbe6eb;
+  --color-crown-navy: #001f3f;
+
+  --color-page: #f5f7fa;
+  --color-surface: #ffffff;
+  --color-border: #e5e9f0;
+  --color-border-strong: #cdd5e0;
+  --color-muted: #6b7280;
+  --color-body: #1f2937;
+
+  --color-status-green: #16a34a;
+  --color-status-green-50: #e8f6ee;
+  --color-status-amber: #f59e0b;
+  --color-status-amber-50: #fef3e0;
+  --color-status-red: #d50032;
+  --color-status-red-50: #fbe6eb;
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Inter, "Helvetica Neue", Arial, sans-serif;
+}
+
+:root {
+  --background: var(--color-page);
+  --foreground: var(--color-body);
+}
+
+html, body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+/* Compact, dense table styling used across the app */
+.cgp-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13px;
+}
+.cgp-table thead th {
+  background: #f8fafc;
+  color: var(--color-muted);
+  font-weight: 600;
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--color-border);
+  white-space: nowrap;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.cgp-table tbody td {
+  padding: 12px;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-body);
+  vertical-align: middle;
+}
+.cgp-table tbody tr:hover {
+  background: #f8fafc;
+}
+.cgp-table tbody tr.expanded-row {
+  background: #f8fafc;
+}
+
+/* Subtle scrollbar */
+*::-webkit-scrollbar { height: 10px; width: 10px; }
+*::-webkit-scrollbar-thumb { background: #cdd5e0; border-radius: 8px; }
+*::-webkit-scrollbar-track { background: transparent; }
+
+/* Tooltip helper */
+.cgp-tooltip {
+  position: relative;
+}
+.cgp-tooltip:hover .cgp-tooltip-content {
+  visibility: visible;
+  opacity: 1;
+}
+.cgp-tooltip-content {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--color-crown-navy);
+  color: white;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+  z-index: 50;
+  box-shadow: 0 8px 20px rgba(0, 31, 63, 0.18);
+}
