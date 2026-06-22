@@ -499,9 +499,10 @@ export const openApiSpec = {
       QuoteState: {
         type: "string",
         description:
-          "Per-quote workflow state. Pass-algo quotes default to 'happy' (auto-completed); " +
-          "fail-algo quotes default to 'todo' until a reviewer acts.",
-        enum: ["todo", "happy", "neutral", "unhappy", "insurance_pending", "escalated"],
+          "Per-quote workflow state. Pass-algo quotes default to 'reviewed' (auto-completed); " +
+          "fail-algo quotes default to 'todo' until a reviewer acts. Sentiment lives on sites " +
+          "and aggregates upward — it is NOT a quote state.",
+        enum: ["todo", "reviewed", "insurance_pending", "escalated"],
       },
       QuoteType: { type: "string", enum: ["COT", "New Biz", "Renewal"] },
 

@@ -25,6 +25,7 @@ import {
   fmtKWh,
   isQuoteThresholdBreach,
   rollUpSentiment,
+  rollUpSentimentForQuote,
 } from "@/app/data/helpers";
 import { Card, CardBody, CardHeader } from "@/app/components/ui/Card";
 import { Button } from "@/app/components/ui/Button";
@@ -1023,13 +1024,16 @@ function CustomerQuotesTab({
               <th className="text-right">Exposure</th>
               <th className="text-right">Credit exp.</th>
               <th>Algorithm</th>
+              <th>Sentiment</th>
               <th>Flags</th>
               <th>State</th>
               <th className="text-right">Actions</th>
             </tr>
           </thead>
           <tbody>
-            {customer.quotes.map((q) => (
+            {customer.quotes.map((q) => {
+              const qSent = rollUpSentimentForQuote(q, customer.sites);
+              return (
               <tr key={q.id}>
                 <td>
                   <button
@@ -1051,6 +1055,9 @@ function CustomerQuotesTab({
                   <AlgorithmBadge decision={q.algorithm.decision} prior={q.algorithm.isPriorDecision} />
                 </td>
                 <td>
+                  <QuoteSentimentCell positivePct={qSent.positivePct} neutralPct={qSent.neutralPct} negativePct={qSent.negativePct} net={qSent.net} />
+                </td>
+                <td>
                   <QuoteFlags quote={q} thresholdValue={threshold.value} />
                 </td>
                 <td><QuoteStateBadge state={q.state} /></td>
@@ -1060,7 +1067,8 @@ function CustomerQuotesTab({
                   </div>
                 </td>
               </tr>
-            ))}
+              );
+            })}
           </tbody>
         </table>
       </CardBody>
@@ -1068,16 +1076,33 @@ function CustomerQuotesTab({
   );
 }
 
+function QuoteSentimentCell({
+  positivePct,
+  neutralPct,
+  negativePct,
+  net,
+}: {
+  positivePct: number;
+  neutralPct: number;
+  negativePct: number;
+  net: number;
+}) {
+  return (
+    <div className="flex items-center gap-2 min-w-[140px]">
+      <SentimentBar positive={positivePct} neutral={neutralPct} negative={negativePct} />
+      <span className="text-[11px] text-[var(--color-muted)] tabular-nums whitespace-nowrap">
+        {net >= 0 ? "+" : ""}{net}%
+      </span>
+    </div>
+  );
+}
+
 function labelForState(s: QuoteState): string {
   switch (s) {
     case "todo":
       return "To Do";
-    case "happy":
-      return "Happy";
-    case "neutral":
-      return "Neutral";
-    case "unhappy":
-      return "Unhappy";
+    case "reviewed":
+      return "Reviewed";
     case "insurance_pending":
       return "Insurance Pending";
     case "escalated":
@@ -1087,11 +1112,8 @@ function labelForState(s: QuoteState): string {
 
 function toastTone(s: QuoteState): "success" | "warn" | "error" | "info" {
   switch (s) {
-    case "happy":
+    case "reviewed":
       return "success";
-    case "neutral":
-      return "info";
-    case "unhappy":
     case "escalated":
       return "error";
     case "insurance_pending":

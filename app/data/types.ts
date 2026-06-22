@@ -10,20 +10,23 @@ export type User = {
 };
 
 /**
- * Per-quote workflow state. The team sets a decision of Happy / Neutral / Unhappy
- * for each quote — this is NOT an accept/reject (that lives at the basket level).
- * Insurance Pending and Escalated are transient queue-routing states.
+ * Per-quote workflow state. The team's job is to **review** a quote — sentiment
+ * lives on sites and aggregates upward to quote/customer/basket; it is not a
+ * per-quote workflow decision.
+ *
+ *   todo               — failed algorithm, awaiting human review
+ *   reviewed           — team has reviewed the quote (terminal)
+ *   insurance_pending  — team routed it to insurance review
+ *   escalated          — team escalated to team lead
  */
 export type QuoteState =
   | "todo"
-  | "happy"
-  | "neutral"
-  | "unhappy"
+  | "reviewed"
   | "insurance_pending"
   | "escalated";
 
-/** True when the quote has a team decision (one of happy/neutral/unhappy). */
-export const QUOTE_DECISION_STATES: QuoteState[] = ["happy", "neutral", "unhappy"];
+/** Terminal states that count toward "Completed" in the basket filter tabs. */
+export const COMPLETED_QUOTE_STATES: QuoteState[] = ["reviewed"];
 
 export type QuoteType = "COT" | "New Biz" | "Renewal";
 

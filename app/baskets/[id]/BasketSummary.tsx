@@ -29,6 +29,7 @@ import {
   greatestSiteExposure,
   isQuoteThresholdBreach,
   rollUpSentiment,
+  rollUpSentimentForQuote,
 } from "@/app/data/helpers";
 import { Button } from "@/app/components/ui/Button";
 import { Pill } from "@/app/components/ui/Pill";
@@ -672,13 +673,16 @@ function QuotesPeek({ basket, customer }: { basket: Basket; customer: Customer }
               <th className="text-right">Exposure</th>
               <th className="text-right">Credit exp.</th>
               <th>Algorithm</th>
+              <th>Sentiment</th>
               <th>Flags</th>
               <th>State</th>
               <th className="text-right">Actions</th>
             </tr>
           </thead>
           <tbody>
-            {customer.quotes.map((q) => (
+            {customer.quotes.map((q) => {
+              const qSent = rollUpSentimentForQuote(q, customer.sites);
+              return (
               <tr key={q.id}>
                 <td>
                   <Link
@@ -700,6 +704,14 @@ function QuotesPeek({ basket, customer }: { basket: Basket; customer: Customer }
                   <AlgorithmBadge decision={q.algorithm.decision} prior={q.algorithm.isPriorDecision} />
                 </td>
                 <td>
+                  <div className="flex items-center gap-2 min-w-[140px]">
+                    <SentimentBar positive={qSent.positivePct} neutral={qSent.neutralPct} negative={qSent.negativePct} />
+                    <span className="text-[11px] text-[var(--color-muted)] tabular-nums whitespace-nowrap">
+                      {qSent.net >= 0 ? "+" : ""}{qSent.net}%
+                    </span>
+                  </div>
+                </td>
+                <td>
                   <QuoteFlagPills quote={q} thresholdValue={threshold.value} />
                 </td>
                 <td><QuoteStateBadge state={q.state} /></td>
@@ -712,7 +724,8 @@ function QuotesPeek({ basket, customer }: { basket: Basket; customer: Customer }
                   </div>
                 </td>
               </tr>
-            ))}
+              );
+            })}
           </tbody>
         </table>
         ) : (
@@ -899,7 +912,7 @@ function basketKpis(basket: Basket, thresholdValue: number) {
   };
 }
 
-const COMPLETED_STATES: QuoteState[] = ["happy", "neutral", "unhappy"];
+const COMPLETED_STATES: QuoteState[] = ["reviewed"];
 
 function filterCustomer(c: Customer, tab: Tab): boolean {
   switch (tab) {
@@ -932,12 +945,8 @@ function labelForState(s: QuoteState): string {
   switch (s) {
     case "todo":
       return "To Do";
-    case "happy":
-      return "Happy";
-    case "neutral":
-      return "Neutral";
-    case "unhappy":
-      return "Unhappy";
+    case "reviewed":
+      return "Reviewed";
     case "insurance_pending":
       return "Insurance Pending";
     case "escalated":
@@ -947,11 +956,8 @@ function labelForState(s: QuoteState): string {
 
 function toastTone(s: QuoteState): "success" | "warn" | "error" | "info" {
   switch (s) {
-    case "happy":
+    case "reviewed":
       return "success";
-    case "neutral":
-      return "info";
-    case "unhappy":
     case "escalated":
       return "error";
     case "insurance_pending":

@@ -225,7 +225,7 @@ const brightpathQuotes: Quote[] = [
     quoteDate: "2026-04-04",
     roi: 16.1,
     exposure: 26_300,
-    state: "happy",
+    state: "reviewed",
     termMonths: 24,
     algorithm: mkAlgo({
       decision: "pass",
@@ -325,7 +325,7 @@ const nhfQuotes: Quote[] = [
     quoteDate: "2026-04-02",
     roi: 12.9,
     exposure: 156_000,
-    state: "happy",
+    state: "reviewed",
     termMonths: 24,
     algorithm: mkAlgo({
       decision: "pass",
@@ -364,7 +364,7 @@ const nhfQuotes: Quote[] = [
     quoteDate: "2026-04-10",
     roi: 13.5,
     exposure: 93_300,
-    state: "happy",
+    state: "reviewed",
     termMonths: 36,
     algorithm: mkAlgo({
       decision: "pass",
@@ -657,7 +657,7 @@ const merQuotes: Quote[] = [
     quoteDate: "2026-04-13",
     roi: 17.4,
     exposure: 26_300,
-    state: "happy",
+    state: "reviewed",
     termMonths: 24,
     algorithm: mkAlgo({
       decision: "pass",
@@ -820,17 +820,17 @@ const cgpQuotes: Quote[] = Array.from({ length: 12 }, (_, i) => {
   // For demo variety, two of the failed quotes have already been moved by users:
   // i=3 → insurance_pending, i=11 → escalated. i=7 stays in todo.
   const states: Quote["state"][] = [
-    "happy",
-    "happy",
-    "happy",
+    "reviewed",
+    "reviewed",
+    "reviewed",
     "insurance_pending",
-    "happy",
-    "happy",
-    "happy",
+    "reviewed",
+    "reviewed",
+    "reviewed",
     "todo",
-    "happy",
-    "happy",
-    "happy",
+    "reviewed",
+    "reviewed",
+    "reviewed",
     "escalated",
   ];
   const types: Quote["type"][] = [
@@ -1011,9 +1011,9 @@ const basket125: Basket = {
   createdDate: "2026-03-21",
   status: "todo",
   customers: [
-    lightCustomer(1, "SENTINEL HOLDINGS PLC", "07223344", "happy", 84_000, "pass", "positive"),
+    lightCustomer(1, "SENTINEL HOLDINGS PLC", "07223344", "reviewed", 84_000, "pass", "positive"),
     lightCustomer(2, "WILLOW BUSINESS PARK LTD", "08221155", "insurance_pending", 64_400, "fail", "neutral"),
-    lightCustomer(3, "PEMBERLEY ASSET MGMT", "09008812", "happy", 41_200),
+    lightCustomer(3, "PEMBERLEY ASSET MGMT", "09008812", "reviewed", 41_200),
   ],
   history: [],
 };
@@ -1028,7 +1028,7 @@ const basket126: Basket = {
   status: "todo",
   customers: [
     lightCustomer(4, "ACME INDUSTRIAL LTD", "06554477", "todo", 122_000, "fail", "neutral"),
-    lightCustomer(5, "BANBURY COATINGS LTD", "07332299", "happy", 58_700),
+    lightCustomer(5, "BANBURY COATINGS LTD", "07332299", "reviewed", 58_700),
   ],
   history: [],
 };
@@ -1044,8 +1044,8 @@ const basket122: Basket = {
   decision: { status: "accepted", by: "emma", at: "2026-03-04T16:40:00Z" },
   owner: "emma",
   customers: [
-    lightCustomer(6, "RIDGEWAY CARE GROUP", "06112277", "happy", 76_400, "pass"),
-    lightCustomer(7, "RIDGEWAY HOMES LTD", "06112299", "happy", 54_100, "pass"),
+    lightCustomer(6, "RIDGEWAY CARE GROUP", "06112277", "reviewed", 76_400, "pass"),
+    lightCustomer(7, "RIDGEWAY HOMES LTD", "06112299", "reviewed", 54_100, "pass"),
   ],
   history: [
     {

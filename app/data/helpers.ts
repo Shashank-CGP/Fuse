@@ -128,6 +128,26 @@ export function siteWeightPct(site: Site, sites: Site[]): number {
   return Math.round((siteWeight(site) / total) * 100);
 }
 
+/**
+ * Roll up the sentiment of the sites a specific quote covers. Quote sentiment
+ * is NOT stored — it derives from the sites in `quote.siteIds`.
+ */
+export function rollUpSentimentForQuote(quote: Quote, customerSites: Site[]) {
+  const sites = customerSites.filter((s) => quote.siteIds.includes(s.id));
+  return rollUpSentiment(sites);
+}
+
+/**
+ * Returns the dominant sentiment across a set of sites, weighted by AQ × Exposure.
+ * Used for compact display in tables.
+ */
+export function dominantSentiment(sites: Site[]): Sentiment {
+  const r = rollUpSentiment(sites);
+  if (r.positivePct >= r.neutralPct && r.positivePct >= r.negativePct) return "positive";
+  if (r.negativePct >= r.neutralPct) return "negative";
+  return "neutral";
+}
+
 export function customerExposure(customer: { sites: Site[] }): number {
   return customer.sites.reduce((s, x) => s + x.exposure, 0);
 }

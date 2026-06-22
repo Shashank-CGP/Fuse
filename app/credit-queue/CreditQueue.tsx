@@ -81,11 +81,7 @@ export function CreditQueue() {
 
 const QUOTE_TABS: Array<{ id: QuoteSubTab; label: string; match: (q: Quote) => boolean }> = [
   { id: "todo", label: "To Do", match: (q) => q.state === "todo" },
-  {
-    id: "completed",
-    label: "Completed",
-    match: (q) => q.state === "happy" || q.state === "neutral" || q.state === "unhappy",
-  },
+  { id: "completed", label: "Completed", match: (q) => q.state === "reviewed" },
   { id: "insurance_pending", label: "Insurance Pending", match: (q) => q.state === "insurance_pending" },
   { id: "escalated", label: "Escalated", match: (q) => q.state === "escalated" },
 ];

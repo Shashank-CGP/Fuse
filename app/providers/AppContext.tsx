@@ -523,12 +523,8 @@ function labelForState(s: QuoteState): string {
   switch (s) {
     case "todo":
       return "To Do";
-    case "happy":
-      return "Happy";
-    case "neutral":
-      return "Neutral";
-    case "unhappy":
-      return "Unhappy";
+    case "reviewed":
+      return "Reviewed";
     case "insurance_pending":
       return "Insurance Pending";
     case "escalated":

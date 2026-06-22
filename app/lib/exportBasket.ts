@@ -9,9 +9,7 @@ import {
 
 const STATE_LABEL: Record<string, string> = {
   todo: "To Do",
-  happy: "Happy",
-  neutral: "Neutral",
-  unhappy: "Unhappy",
+  reviewed: "Reviewed",
   insurance_pending: "Insurance Pending",
   escalated: "Escalated",
 };

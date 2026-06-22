@@ -4,9 +4,7 @@ import { Pill } from "./Pill";
 export function QuoteStateBadge({ state }: { state: QuoteState }) {
   const map: Record<QuoteState, { tone: "blue" | "amber" | "green" | "red"; label: string }> = {
     todo: { tone: "blue", label: "To Do" },
-    happy: { tone: "green", label: "Happy" },
-    neutral: { tone: "amber", label: "Neutral" },
-    unhappy: { tone: "red", label: "Unhappy" },
+    reviewed: { tone: "green", label: "Reviewed" },
     insurance_pending: { tone: "amber", label: "Insurance Pending" },
     escalated: { tone: "red", label: "Escalated" },
   };
